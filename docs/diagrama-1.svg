@@ -1,0 +1,229 @@
+<svg class="dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 860" width="1800" height="860" id="z3nvpn-aws__root">
+  <style>
+    #z3nvpn-aws__root {
+      --bg: #181a1f;
+      --text: #f1f5f9;
+      --text-sec: #cbd5e1;
+      --line: #94a3b8;
+      --wg-line: #38bdf8;
+      --pill-bg: #0f172a;
+      --pill-border: #38bdf8;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+    svg { background: var(--bg); }
+    text { fill: var(--text); dominant-baseline: central; }
+    .grp-title { font-size: 13px; font-weight: 700; }
+    .node-title { font-size: 13px; font-weight: 700; }
+    .node-sub { font-size: 11px; font-style: italic; fill: var(--text-sec); }
+    .edge-label { font-size: 11px; font-weight: 600; fill: #e0f2fe; }
+    .edge { fill: none; stroke: var(--line); stroke-width: 1.75; }
+    .edge-wg { fill: none; stroke: var(--wg-line); stroke-width: 2.75; }
+    .edge-dash { fill: none; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .edge-ssm { fill: none; stroke: #c084fc; stroke-width: 1.8; stroke-dasharray: 7 4; }
+    .pill { fill: var(--pill-bg); stroke: var(--pill-border); stroke-width: 1.2; }
+  </style>
+
+  <defs>
+    <marker id="arrow" refX="9" refY="3.5" markerWidth="10" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 3.5 L 0 7 Z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-wg" refX="9" refY="3.5" markerWidth="10" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 3.5 L 0 7 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-ssm" refX="9" refY="3.5" markerWidth="10" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 3.5 L 0 7 Z" fill="#c084fc"/>
+    </marker>
+  </defs>
+
+  <!-- Group: Acceso & DNS -->
+  <g>
+    <rect x="35" y="40" width="330" height="410" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+    <path d="M 35 48 Q 35 40 43 40 L 357 40 Q 365 40 365 48 L 365 72 L 35 72 Z" fill="#273549"/>
+    <line x1="35" y1="72" x2="365" y2="72" stroke="#475569" stroke-width="1.2"/>
+    <text x="50" y="56" class="grp-title">🌐 Acceso &amp; DNS · Escenario 1 (Solo AWS)</text>
+  </g>
+
+  <!-- Group: AWS Cuenta Personal -->
+  <g>
+    <rect x="425" y="25" width="1345" height="805" rx="8" fill="#2e2608" stroke="#f59e0b" stroke-width="2"/>
+    <path d="M 425 33 Q 425 25 433 25 L 1762 25 Q 1770 25 1770 33 L 1770 57 L 425 57 Z" fill="#42340a"/>
+    <line x1="425" y1="57" x2="1770" y2="57" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="442" y="41" class="grp-title">☁️ AWS Learner Lab · Escenario 1 (Rol único: LabRole)</text>
+
+    <!-- Subgroup Shared -->
+    <rect x="448" y="88" width="282" height="312" rx="6" fill="#192a1e" stroke="#22c55e" stroke-width="1.5"/>
+    <path d="M 448 94 Q 448 88 454 88 L 724 88 Q 730 88 730 94 L 730 116 L 448 116 Z" fill="#1f3a27"/>
+    <line x1="448" y1="116" x2="730" y2="116" stroke="#22c55e" stroke-width="1"/>
+    <text x="462" y="102" class="grp-title">🔐 Shared &amp; Identidad</text>
+
+    <!-- Subgroup Observability -->
+    <rect x="448" y="425" width="282" height="255" rx="6" fill="#1f2937" stroke="#60a5fa" stroke-width="1.5"/>
+    <path d="M 448 431 Q 448 425 454 425 L 724 425 Q 730 425 730 431 L 730 453 L 448 453 Z" fill="#263447"/>
+    <line x1="448" y1="453" x2="730" y2="453" stroke="#60a5fa" stroke-width="1"/>
+    <text x="462" y="439" class="grp-title">🛡️ Seguridad &amp; Observabilidad</text>
+
+    <!-- Subgroup Produccion -->
+    <rect x="760" y="88" width="985" height="718" rx="6" fill="#262420" stroke="#f59e0b" stroke-width="1.5"/>
+    <path d="M 760 94 Q 760 88 766 88 L 1739 88 Q 1745 88 1745 94 L 1745 116 L 760 116 Z" fill="#3a3324"/>
+    <line x1="760" y1="116" x2="1745" y2="116" stroke="#f59e0b" stroke-width="1"/>
+    <text x="774" y="102" class="grp-title">⚙️ Producción (Control Plane + Exit Nodes AWS)</text>
+
+    <!-- Subgroup Control Plane -->
+    <rect x="785" y="138" width="935" height="292" rx="6" fill="#2d2b28" stroke="#a8a29e" stroke-width="1.2"/>
+    <text x="800" y="156" class="grp-title">🧭 Control Plane · Virginia (us-east-1) · 2 AZ: subredes públicas (NLB, NAT) y privadas (ECS, RDS, EFS)</text>
+
+    <!-- Subgroup Virginia Exit -->
+    <rect x="785" y="465" width="452" height="170" rx="6" fill="#2d2b28" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="800" y="484" class="grp-title">🇺🇸 Región Virginia (us-east-1)</text>
+
+    <!-- Subgroup Oregon Exit -->
+    <rect x="1268" y="465" width="452" height="170" rx="6" fill="#2d2b28" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="1283" y="484" class="grp-title">🇺🇸 Región Oregon (us-west-2)</text>
+  </g>
+
+  <!-- EDGES -->
+  <!-- User -> Cloudflare -> Route 53 -->
+  <path d="M 200 162 L 200 222" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 200 296 L 200 348" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- Route 53 -> NLB -->
+  <path d="M 335 388 L 395 388 L 395 72 L 905 72 L 905 202" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- User <-> Cognito -->
+  <path d="M 335 128 L 408 128 L 408 168 L 470 168" class="edge" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <!-- Headscale <-> Cognito -->
+  <path d="M 1215 278 L 1215 316 L 745 316 L 745 168 L 710 168" class="edge" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <!-- NLB -> Headscale -> RDS & EFS -->
+  <path d="M 1015 242 L 1095 242" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 1335 228 L 1390 228 L 1390 212 L 1435 212" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 1335 256 L 1390 256 L 1390 315 L 1435 315" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 1335 270 L 1372 270 L 1372 387 L 1435 387" class="edge-ssm" marker-start="url(#arrow-ssm)" marker-end="url(#arrow-ssm)"/>
+
+  <!-- Logs & Metrics to LL-2 (S3 & CloudWatch) -->
+  <path d="M 905 278 L 905 612 L 710 612" class="edge-dash" marker-end="url(#arrow)"/>
+  <path d="M 1215 278 L 1215 512 L 710 512" class="edge-dash" marker-end="url(#arrow)"/>
+  <path d="M 1011 605 L 1011 720 L 600 720 L 600 656" class="edge-dash" marker-end="url(#arrow)"/>
+  <path d="M 1494 605 L 1494 745 L 580 745 L 580 656" class="edge-dash" marker-end="url(#arrow)"/>
+
+  <!-- WireGuard Tunnels from User (AWS only: VA & OR) -->
+  <path d="M 65 128 L 16 128 L 16 775 L 820 775 L 820 568 L 838 568" class="edge-wg" marker-end="url(#arrow-wg)"/>
+  <path d="M 820 775 L 1295 775 L 1295 568 L 1318 568" class="edge-wg" marker-end="url(#arrow-wg)"/>
+
+  <!-- NODES: Acceso & DNS -->
+  <rect x="65" y="96" width="270" height="64" rx="32" fill="#273c52" stroke="#64748b" stroke-width="1.8"/>
+  <text x="200" y="119" text-anchor="middle" class="node-title">👤 Usuario Final</text>
+  <text x="200" y="140" text-anchor="middle" class="node-sub">Elige salida: Virginia o Oregon</text>
+
+  <rect x="65" y="226" width="270" height="66" rx="6" fill="#3b2612" stroke="#f97316" stroke-width="1.6"/>
+  <text x="200" y="249" text-anchor="middle" class="node-title">🟠 Cloudflare DNS</text>
+  <text x="200" y="270" text-anchor="middle" class="node-sub">dominio.com ➔ delega NS vpn-1</text>
+
+  <rect x="65" y="354" width="270" height="66" rx="6" fill="#0d3363" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="200" y="377" text-anchor="middle" class="node-title">🔷 AWS Route 53</text>
+  <text x="200" y="398" text-anchor="middle" class="node-sub">vpn-1.dominio.com (Alias NLB)</text>
+
+  <!-- NODES: LL-1 -->
+  <rect x="474" y="136" width="230" height="64" rx="6" fill="#14532d" stroke="#22c55e" stroke-width="1.6"/>
+  <text x="589" y="159" text-anchor="middle" class="node-title">AWS Cognito</text>
+  <text x="589" y="180" text-anchor="middle" class="node-sub">OIDC · Alta solo admin · Sesión 24 h</text>
+
+  <rect x="474" y="224" width="230" height="64" rx="6" fill="#14532d" stroke="#22c55e" stroke-width="1.6"/>
+  <text x="589" y="247" text-anchor="middle" class="node-title">AWS ACM</text>
+  <text x="589" y="268" text-anchor="middle" class="node-sub">SSL vpn-1.* (Validación DNS 0 €)</text>
+
+  <rect x="474" y="312" width="230" height="64" rx="6" fill="#14532d" stroke="#22c55e" stroke-width="1.6"/>
+  <text x="589" y="335" text-anchor="middle" class="node-title">Route 53 Subzona</text>
+  <text x="589" y="356" text-anchor="middle" class="node-sub">vpn-1.dominio.com</text>
+
+  <!-- NODES: Observabilidad -->
+  <rect x="474" y="480" width="230" height="66" rx="6" fill="#1e293b" stroke="#60a5fa" stroke-width="1.6"/>
+  <text x="589" y="503" text-anchor="middle" class="node-title">CloudWatch Dashboard</text>
+  <text x="589" y="524" text-anchor="middle" class="node-sub">Métricas ECS, RDS, NLB y EC2</text>
+
+  <rect x="474" y="582" width="230" height="68" rx="6" fill="#1e293b" stroke="#60a5fa" stroke-width="1.6"/>
+  <text x="589" y="606" text-anchor="middle" class="node-title">S3 ➔ Glacier (30d)</text>
+  <text x="589" y="627" text-anchor="middle" class="node-sub">Flow Logs + NLB · vía CloudFormation</text>
+
+  <!-- NODES: LP Control Plane -->
+  <rect x="805" y="206" width="210" height="72" rx="6" fill="#3f3f46" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="910" y="231" text-anchor="middle" class="node-title">NLB (TLS:443 + ACM)</text>
+  <text x="910" y="253" text-anchor="middle" class="node-sub">Cross-zone · Preserva /ts2021</text>
+
+  <rect x="1100" y="206" width="235" height="72" rx="6" fill="#3f3f46" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="1217" y="231" text-anchor="middle" class="node-title">ECS Fargate: Headscale</text>
+  <text x="1217" y="253" text-anchor="middle" class="node-sub">Control Plane VPN (ARM64 · LabRole)</text>
+
+  <!-- RDS Cylinder -->
+  <path d="M 1442 186 L 1442 238 A 120 12 0 0 0 1682 238 L 1682 186 Z" fill="#3f3f46" stroke="#f59e0b" stroke-width="1.6"/>
+  <ellipse cx="1562" cy="186" rx="120" ry="12" fill="#52525b" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="1562" y="212" text-anchor="middle" class="node-title">RDS PostgreSQL Multi-AZ</text>
+  <text x="1562" y="232" text-anchor="middle" class="node-sub">Primaria + Standby · Cifrada · SSL</text>
+
+  <!-- EFS -->
+  <rect x="1442" y="282" width="240" height="64" rx="6" fill="#3f3f46" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="1562" y="305" text-anchor="middle" class="node-title">AWS EFS (Multi-AZ)</text>
+  <text x="1562" y="326" text-anchor="middle" class="node-sub">Persistencia Clave Noise</text>
+
+  <!-- SSM Parameter Store -->
+  <rect x="1442" y="358" width="240" height="58" rx="6" fill="#2e1f47" stroke="#c084fc" stroke-width="2"/>
+  <text x="1562" y="378" text-anchor="middle" class="node-title">SSM Parameter Store</text>
+  <text x="1562" y="398" text-anchor="middle" class="node-sub">Pre-auth key · pass BBDD · secreto OIDC</text>
+
+  <!-- NODES: Exit Nodes AWS -->
+  <rect x="842" y="528" width="338" height="74" rx="6" fill="#3f3f46" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="1011" y="553" text-anchor="middle" class="node-title">Gateway Virginia · ASG Multi-AZ</text>
+  <text x="1011" y="575" text-anchor="middle" class="node-sub">1 Instancia ARM (t4g.nano · Exit Node)</text>
+
+  <rect x="1325" y="528" width="338" height="74" rx="6" fill="#3f3f46" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="1494" y="553" text-anchor="middle" class="node-title">Gateway Oregon · ASG Multi-AZ</text>
+  <text x="1494" y="575" text-anchor="middle" class="node-sub">1 Instancia ARM (t4g.nano · Exit Node)</text>
+
+  <!-- NAT Gateway: salida de las subredes privadas -->
+  <path d="M 1130 278 L 1130 346" class="edge" marker-end="url(#arrow)"/>
+  <rect x="945" y="350" width="230" height="60" rx="6" fill="#3f3f46" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="1060" y="371" text-anchor="middle" class="node-title">NAT Gateway (solo 1)</text>
+  <text x="1060" y="392" text-anchor="middle" class="node-sub">Salida de ECS a internet</text>
+
+  <!-- Los nodos leen la pre-auth key -->
+  <path d="M 1562 416 L 1562 448 L 1080 448 L 1080 524" class="edge-ssm" marker-end="url(#arrow-ssm)"/>
+  <path d="M 1494 448 L 1494 524" class="edge-ssm" marker-end="url(#arrow-ssm)"/>
+  <g>
+    <rect x="1196" y="366" width="170" height="22" rx="11" fill="#1e293b" stroke="#c084fc" stroke-width="1"/>
+    <text x="1281" y="377" text-anchor="middle" style="font-size:10.5px; fill:#e9d5ff;">Secretos ⇄ clave</text>
+  </g>
+  <g>
+    <rect x="1180" y="437" width="240" height="22" rx="11" fill="#1e293b" stroke="#c084fc" stroke-width="1"/>
+    <text x="1300" y="448" text-anchor="middle" style="font-size:10.5px; fill:#e9d5ff;">Los nodos leen la clave al arrancar</text>
+  </g>
+  <!-- Reglas de acceso y leyenda -->
+  <g>
+    <rect x="35" y="475" width="330" height="108" rx="8" fill="#192a1e" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="50" y="493" class="grp-title">🔒 Reglas de acceso (ACL de Headscale)</text>
+    <text x="50" y="517" class="node-sub">Los clientes solo llegan a los nodos de salida</text>
+    <text x="50" y="537" class="node-sub">No se ven entre sí ni acceden a los nodos</text>
+    <text x="50" y="557" class="node-sub">La sesión caduca a las 24 h</text>
+  </g>
+  <g>
+    <rect x="35" y="597" width="330" height="108" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+    <path d="M 52 617 L 102 617" class="edge-wg"/>
+    <text x="114" y="617" class="node-sub">Tráfico VPN (WireGuard)</text>
+    <path d="M 52 641 L 102 641" class="edge-ssm"/>
+    <text x="114" y="641" class="node-sub">Claves y secretos (Parameter Store)</text>
+    <path d="M 52 665 L 102 665" class="edge-dash"/>
+    <text x="114" y="665" class="node-sub">Logs y métricas</text>
+    <path d="M 52 689 L 102 689" class="edge"/>
+    <text x="114" y="689" class="node-sub">Control, DNS y datos</text>
+  </g>
+
+  <!-- Edge Labels -->
+  <g>
+    <rect x="210" y="763" width="142" height="24" rx="12" class="pill"/>
+    <text x="281" y="775" text-anchor="middle" class="edge-label">Túnel WireGuard</text>
+  </g>
+  <g>
+    <rect x="920" y="708" width="175" height="22" rx="11" fill="#1e293b" stroke="#60a5fa" stroke-width="1"/>
+    <text x="1007" y="719" text-anchor="middle" style="font-size:10.5px; fill:#cbd5e1;">VPC Flow &amp; NLB Logs ➔ S3</text>
+  </g>
+</svg>

@@ -1,0 +1,73 @@
+# CD: despliega el escenario 2-3. Solo se lanza a mano y espera aprobación antes de aplicar.
+# Antes de usarlo hay que preparar el estado remoto y los secretos: ver docs/CICD.md
+name: Desplegar
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # para entrar en AWS sin guardar claves
+
+concurrency: desplegar # nunca dos despliegues a la vez
+
+env:
+  DIR: escenario-2-3
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Recuperar configuración y estado remoto
+        env:
+          TFVARS: ${{ secrets.TFVARS }}
+          OCI_KEY: ${{ secrets.OCI_PRIVATE_KEY }}
+          BUCKET: ${{ vars.TF_STATE_BUCKET }}
+        run: |
+          printf '%s\n' "$TFVARS" > "$DIR/terraform.tfvars"
+          mkdir -p "$DIR/secrets" && printf '%s\n' "$OCI_KEY" > "$DIR/secrets/private.pem"
+          printf 'terraform {\n  backend "s3" {}\n}\n' > "$DIR/backend_override.tf"
+          terraform -chdir="$DIR" init -input=false \
+            -backend-config="bucket=$BUCKET" -backend-config="key=escenario-2-3.tfstate" \
+            -backend-config="region=us-east-1" -backend-config="use_lockfile=true"
+      - name: Comprobar que el estado remoto no está vacío
+        # Con el estado vacío, Terraform intentaría crearlo todo otra vez sobre lo que ya existe
+        run: terraform -chdir="$DIR" state list | grep -q . || { echo "Estado remoto vacío. Ver docs/CICD.md"; exit 1; }
+      - name: Plan
+        run: terraform -chdir="$DIR" plan -input=false
+
+  aplicar:
+    needs: plan
+    runs-on: ubuntu-latest
+    environment: produccion # con "Required reviewers", alguien tiene que aprobar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Recuperar configuración y estado remoto
+        env:
+          TFVARS: ${{ secrets.TFVARS }}
+          OCI_KEY: ${{ secrets.OCI_PRIVATE_KEY }}
+          BUCKET: ${{ vars.TF_STATE_BUCKET }}
+        run: |
+          printf '%s\n' "$TFVARS" > "$DIR/terraform.tfvars"
+          mkdir -p "$DIR/secrets" && printf '%s\n' "$OCI_KEY" > "$DIR/secrets/private.pem"
+          printf 'terraform {\n  backend "s3" {}\n}\n' > "$DIR/backend_override.tf"
+          terraform -chdir="$DIR" init -input=false \
+            -backend-config="bucket=$BUCKET" -backend-config="key=escenario-2-3.tfstate" \
+            -backend-config="region=us-east-1" -backend-config="use_lockfile=true"
+      - name: Apply
+        run: terraform -chdir="$DIR" apply -input=false -auto-approve

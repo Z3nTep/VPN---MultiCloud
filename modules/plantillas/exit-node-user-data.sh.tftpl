@@ -1,0 +1,11 @@
+#!/bin/bash
+# Arranque de los nodos que crea Terraform: copia scripts/exit-node.sh y lo ejecuta.
+set -euo pipefail
+cat > /usr/local/sbin/z3nvpn-nodo <<'FIN_Z3NVPN'
+${script}
+FIN_Z3NVPN
+chmod 700 /usr/local/sbin/z3nvpn-nodo
+%{ for nombre, valor in entorno ~}
+export ${nombre}='${valor}'
+%{ endfor ~}
+/usr/local/sbin/z3nvpn-nodo instalar

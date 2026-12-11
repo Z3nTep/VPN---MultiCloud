@@ -1,0 +1,4 @@
+domain_name          = "ejemplo.com"
+cloudflare_api_token = "TOKEN_DE_CLOUDFLARE"
+
+# usar_labrole = false   # solo en cuenta propia

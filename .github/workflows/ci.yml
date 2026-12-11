@@ -1,0 +1,39 @@
+# CI: comprueba el código en cada cambio. No toca AWS ni necesita credenciales.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
+      - name: Formato
+        run: terraform fmt -check -recursive
+      - name: Validar escenario 1
+        run: |
+          terraform -chdir=escenario-1 init -backend=false -input=false
+          terraform -chdir=escenario-1 validate
+      - name: Validar escenario 2-3
+        run: |
+          terraform -chdir=escenario-2-3 init -backend=false -input=false
+          terraform -chdir=escenario-2-3 validate
+      - name: Validar la recuperación (DR)
+        run: |
+          terraform -chdir=escenario-dr init -backend=false -input=false
+          terraform -chdir=escenario-dr validate
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar los scripts con ShellCheck
+        run: find scripts -name '*.sh' -print0 | xargs -0 shellcheck --severity=error
