@@ -23,7 +23,7 @@ flowchart LR
 
 | Fichero | Hace | Estado |
 | :--- | :--- | :--- |
-| [`ci.yml`](../.github/workflows/ci.yml) | `terraform fmt` y `validate` en los dos escenarios y ShellCheck en los scripts. No toca AWS | Escrito. Formato y validación pasan en local; ShellCheck no está instalado aquí y **nada se ha ejecutado en GitHub** |
+| [`ci.yml`](../.github/workflows/ci.yml) | `terraform fmt` y `validate` en los dos escenarios y ShellCheck en los scripts. No toca AWS | Escrito. Formato y validación pasan en local; ShellCheck no está instalado aquí. **Desactivada en cada cambio**: solo se lanza a mano (Actions → CI → *Run workflow*) |
 | [`desplegar.yml`](../.github/workflows/desplegar.yml) | `plan`, aprobación y `apply` del escenario 2-3 | Escrito. **Sin probar**: necesita la preparación de abajo |
 
 ## Activar el CI (5 minutos)

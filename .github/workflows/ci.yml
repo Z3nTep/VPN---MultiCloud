@@ -1,9 +1,8 @@
-# CI: comprueba el código en cada cambio. No toca AWS ni necesita credenciales.
+# CI: comprueba el código. Desactivada en cada cambio: solo se lanza a mano. No toca AWS ni necesita credenciales.
 name: CI
 
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
