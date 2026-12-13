@@ -32,31 +32,21 @@ esperar_replica() {
   return 1
 }
 
-if [ "$accion" = "retirar" ]; then
-  estado=$(estado_replica)
-  [ -z "$estado" ] && exit 0
-  if [ "$estado" = "ACTIVE" ]; then
-    aws cognito-idp update-user-pool-replica --region "$region" --user-pool-id "$pool" --region-name "$replica" --status INACTIVE >/dev/null
-    esperar_replica >/dev/null
-  fi
-  aws cognito-idp delete-user-pool-replica --region "$region" --user-pool-id "$pool" --region-name "$replica" >/dev/null
-  esperar_replica >/dev/null
-  exit 0
-fi
-
-kms="$5"; dominio="$6"; health="$7"; cliente="$8"
-tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-
-# 1. Clave KMS propia y emisor multirregión.
 # update-user-pool pone por defecto todo lo que no se envía: se manda la configuración actual completa.
-aws cognito-idp describe-user-pool --region "$region" --user-pool-id "$pool" --output json > "$tmp/pool.json"
-python3 - "$tmp" "$pool" "$kms" <<'PY'
+# $1 = propia (clave KMS indicada en $2) | aws (vuelve a la clave de AWS)
+actualizar_pool() {
+  local modo="$1" kms="${2:-}" tmp
+  tmp=$(mktemp -d)
+  aws cognito-idp describe-user-pool --region "$region" --user-pool-id "$pool" --output json > "$tmp/pool.json"
+  python3 - "$tmp" "$pool" "$modo" "$kms" <<'PY'
 import json, sys
-tmp, pool, kms = sys.argv[1:]
+tmp, pool, modo, kms = sys.argv[1:]
 p = json.load(open(f"{tmp}/pool.json"))["UserPool"]
 clave = p.get("KeyConfiguration", {})
 emisor = p.get("IssuerConfiguration", {})
-if clave.get("KmsKeyArn") == kms and emisor.get("Type") == "UPDATED":
+if modo == "propia" and clave.get("KmsKeyArn") == kms and emisor.get("Type") == "UPDATED":
+    sys.exit(0)
+if modo == "aws" and clave.get("KeyType", "AWS_OWNED_KEY") == "AWS_OWNED_KEY":
     sys.exit(0)
 campos = ["Policies", "DeletionProtection", "LambdaConfig", "AutoVerifiedAttributes", "SmsVerificationMessage",
           "EmailVerificationMessage", "EmailVerificationSubject", "VerificationMessageTemplate",
@@ -68,14 +58,38 @@ nuevo = {c: p[c] for c in campos if c in p}
 nuevo.get("AdminCreateUserConfig", {}).pop("UnusedAccountValidityDays", None)
 nuevo["UserPoolId"] = pool
 nuevo["PoolName"] = p["Name"]
-nuevo["KeyConfiguration"] = {"KeyType": "CUSTOMER_MANAGED_KEY", "KmsKeyArn": kms}
-nuevo["IssuerConfiguration"] = {"Type": "UPDATED"}
+if modo == "propia":
+    nuevo["KeyConfiguration"] = {"KeyType": "CUSTOMER_MANAGED_KEY", "KmsKeyArn": kms}
+    nuevo["IssuerConfiguration"] = {"Type": "UPDATED"}
+else:
+    nuevo["KeyConfiguration"] = {"KeyType": "AWS_OWNED_KEY"}
+    if emisor:
+        nuevo["IssuerConfiguration"] = emisor
 json.dump(nuevo, open(f"{tmp}/update.json", "w"))
 PY
-if [ -f "$tmp/update.json" ]; then
-  aws cognito-idp update-user-pool --region "$region" --cli-input-json "file://$tmp/update.json"
-  echo "Pool: clave propia y emisor multirregión"
+  if [ -f "$tmp/update.json" ]; then
+    aws cognito-idp update-user-pool --region "$region" --cli-input-json "file://$tmp/update.json"
+    echo "Pool: clave $modo"
+  fi
+  rm -rf "$tmp"
+}
+if [ "$accion" = "retirar" ]; then
+  estado=$(estado_replica)
+  if [ -z "$estado" ]; then actualizar_pool aws; exit 0; fi
+  if [ "$estado" = "ACTIVE" ]; then
+    aws cognito-idp update-user-pool-replica --region "$region" --user-pool-id "$pool" --region-name "$replica" --status INACTIVE >/dev/null
+    esperar_replica >/dev/null
+  fi
+  aws cognito-idp delete-user-pool-replica --region "$region" --user-pool-id "$pool" --region-name "$replica" >/dev/null
+  esperar_replica >/dev/null
+  actualizar_pool aws
+  exit 0
 fi
+
+kms="$5"; dominio="$6"; health="$7"; cliente="$8"
+
+# 1. Clave KMS propia y emisor multirregión
+actualizar_pool propia "$kms"
 
 # 2. Réplica y activación
 if [ -z "$(estado_replica)" ]; then
